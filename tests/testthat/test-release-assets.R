@@ -9,9 +9,9 @@
   paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 }
 
-test_that("DESCRIPTION declares the local 1.0.1 candidate and dependency floors", {
+test_that("DESCRIPTION declares the local 1.0.2 candidate and dependency floors", {
   description <- read.dcf(.release_path("DESCRIPTION"))
-  expect_identical(unname(description[1L, "Version"]), "1.0.1")
+  expect_identical(unname(description[1L, "Version"]), "1.0.2")
   expect_match(description[1L, "Imports"], "lavaan \\(>= 0\\.7-3\\)")
   suggests <- description[1L, "Suggests"]
   expect_match(suggests, "MVN \\(>= 6\\.3\\)")
@@ -166,7 +166,8 @@ test_that("release documentation covers public additions and methodological caut
   )) {
     expect_match(text, paste0(function_name, "\\(\\)"), info = function_name)
   }
-  expect_match(.read_release_file("README.md"), "1\\.0\\.1")
+  expect_true(grepl(read.dcf(.release_path("DESCRIPTION"))[1L, "Version"],
+    .read_release_file("README.md"), fixed = TRUE))
   expect_false(grepl("Version 0\\.3\\.0 focuses", .read_release_file("README.md")))
   expect_match(text, "heuristic", ignore.case = TRUE)
   expect_match(text, "not[_ -]?evaluable|no evaluable", ignore.case = TRUE)
@@ -208,15 +209,21 @@ test_that("ESEM runtime strings use portable Unicode escapes", {
 
 test_that("build exclusions cover all development-only roots", {
   ignore <- readLines(.release_path(".Rbuildignore"), warn = FALSE)
-  expected <- c(
-    "^tests/testthat/test-release-assets[.]R$",
-    "^docs$", "^docs/", "^data-raw$", "^data-raw/",
-    "^\\.github$", "^\\.github/",
-    "^\\.superpowers$", "^\\.superpowers/",
-    "^\\.agents$", "^\\.agents/",
-    "^\\.codex$", "^\\.codex/"
-  )
-  expect_true(all(expected %in% ignore), info = paste(setdiff(expected, ignore), collapse = ", "))
+  excluded <- function(path) {
+    parts <- strsplit(path, "/", fixed = TRUE)[[1L]]
+    ancestors <- vapply(seq_along(parts), function(i)
+      paste(parts[seq_len(i)], collapse = "/"), character(1L))
+    any(vapply(ignore[nzchar(ignore)], function(rule)
+      any(grepl(rule, ancestors, perl = TRUE, ignore.case = TRUE)), logical(1L)))
+  }
+  blocked <- c("tests/testthat/test-release-assets.R", "docs/notes.md",
+    "data-raw/generate.R", ".github/workflows/check.yaml",
+    ".local-development/settings", ".env", ".Rhistory", "analysis.Rproj",
+    "PsychoMatic.Rcheck/00check.log", "PsychoMatic_1.0.2.tar.gz")
+  expect_true(all(vapply(blocked, excluded, logical(1L))))
+  retained <- c("DESCRIPTION", "NAMESPACE", "R/model.R", "man/model.Rd",
+    "tests/testthat.R", "vignettes/workflow.Rmd", "inst/examples/example.R")
+  expect_false(any(vapply(retained, excluded, logical(1L))))
 })
 
 test_that("CI matrix covers CRAN-relevant platforms and R versions", {

@@ -1,3 +1,15 @@
+# PsychoMatic 1.0.2
+
+- Use explicit numerical tolerances throughout statistical regression tests:
+  1e-8 for direct calculations and 1e-7 for selected independently optimized
+  fits. This accommodates floating-point roundoff across BLAS implementations,
+  including Intel MKL, in IRT, DIF and other psychometric workflows.
+- Retain exact checks for labels, structure, logical decisions, RNG state,
+  unchanged inputs and returned-object identity. Precision checks for supplied
+  values continue to verify preservation without statistical re-estimation.
+- Statistical algorithms, stored numerical precision, public APIs and dependency
+  requirements are unchanged from 1.0.1.
+
 # PsychoMatic 1.0.1
 
 - Fix report-path test assertions on macOS, including CRAN's M1 R-devel
