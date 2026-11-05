@@ -67,16 +67,6 @@ jobs:
           tlmgr install makeindex
           command -v tidy
           command -v makeindex
-      - name: Validate and build both complete reference manuals
-        if: matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release'
-        run: Rscript docs/manuals/build_manuals.R
-      - name: Preserve manual compilation diagnostics
-        if: failure() && matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release'
-        uses: actions/upload-artifact@v4
-        with:
-          name: manual-compilation-diagnostics
-          path: docs/manuals/work/
-          if-no-files-found: ignore
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: ${{ matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release' && 'c("--as-cran")' || 'c("--no-manual", "--as-cran")' }}

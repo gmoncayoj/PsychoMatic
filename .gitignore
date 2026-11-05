@@ -23,16 +23,25 @@
 /docs/release/1.0.0/work/
 /docs/manuals/work/
 
-# Publish only maintained user/developer documentation, not local release evidence.
+# Published reference manuals and README artwork
 /docs/*
 !/docs/.gitattributes
-!/docs/README.md
-!/docs/MIGRATION_1.0.0.md
-!/docs/TESTING.md
-!/docs/VALIDATION.md
-!/docs/ORDINAL_INVARIANCE.md
-!/docs/PARTIAL_INVARIANCE.md
-!/docs/PRUEBA_RAPIDA.R
 !/docs/assets/
 !/docs/manuals/
-/docs/manuals/pdf-inspection.json
+/docs/manuals/*
+!/docs/manuals/PsychoMatic_1.0.2_EN.pdf
+!/docs/manuals/PsychoMatic_1.0.2_ES.pdf
+
+# Local configuration, credentials and editor caches
+/.*/
+!/.github/
+.Renviron*
+.Rprofile.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+__pycache__/
+*.pyc
+*.temp
