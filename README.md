@@ -6,7 +6,7 @@
 
 **Psychometric analysis and bilingual reports in R.**
 
-PsychoMatic 1.0.2 simplifies descriptives, correlations, factor analysis
+PsychoMatic 1.0.3 simplifies descriptives, correlations, factor analysis
 (EFA, CFA and ESEM), reliability, measurement invariance, IRT/DIF and network
 analysis. Results are available in the console and as Word or Excel reports.
 
@@ -59,8 +59,8 @@ in the [network guide](https://github.com/gmoncayoj/PsychoMatic/blob/main/vignet
 
 ## Documentation
 
-- [English reference manual](docs/manuals/PsychoMatic_1.0.2_EN.pdf)
-- [Manual de referencia en español](docs/manuals/PsychoMatic_1.0.2_ES.pdf)
+- [English reference manual](docs/manuals/PsychoMatic_1.0.3_EN.pdf)
+- [Manual de referencia en español](docs/manuals/PsychoMatic_1.0.3_ES.pdf)
 - [Guides and examples](vignettes)
 
 ## License and support
