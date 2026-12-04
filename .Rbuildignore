@@ -4,3 +4,4 @@
 ^PsychoMatic_.*[.]tar[.]gz$
 ^tests/testthat/test-release-assets[.]R$
 ^(docs|data-raw)($|/)
+^README[.]md$
