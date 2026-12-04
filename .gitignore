@@ -29,8 +29,8 @@
 !/docs/assets/
 !/docs/manuals/
 /docs/manuals/*
-!/docs/manuals/PsychoMatic_1.0.2_EN.pdf
-!/docs/manuals/PsychoMatic_1.0.2_ES.pdf
+!/docs/manuals/PsychoMatic_1.0.3_EN.pdf
+!/docs/manuals/PsychoMatic_1.0.3_ES.pdf
 
 # Local configuration, credentials and editor caches
 /.*/
