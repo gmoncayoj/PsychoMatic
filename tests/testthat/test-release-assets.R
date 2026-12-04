@@ -9,9 +9,9 @@
   paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 }
 
-test_that("DESCRIPTION declares the local 1.0.2 candidate and dependency floors", {
+test_that("DESCRIPTION declares the local 1.0.3 candidate and dependency floors", {
   description <- read.dcf(.release_path("DESCRIPTION"))
-  expect_identical(unname(description[1L, "Version"]), "1.0.2")
+  expect_identical(unname(description[1L, "Version"]), "1.0.3")
   expect_match(description[1L, "Imports"], "lavaan \\(>= 0\\.7-3\\)")
   suggests <- description[1L, "Suggests"]
   expect_match(suggests, "MVN \\(>= 6\\.3\\)")
@@ -216,7 +216,7 @@ test_that("build exclusions cover all development-only roots", {
     any(vapply(ignore[nzchar(ignore)], function(rule)
       any(grepl(rule, ancestors, perl = TRUE, ignore.case = TRUE)), logical(1L)))
   }
-  blocked <- c("tests/testthat/test-release-assets.R", "docs/notes.md",
+  blocked <- c("README.md", "tests/testthat/test-release-assets.R", "docs/notes.md",
     "data-raw/generate.R", ".github/workflows/check.yaml",
     ".local-development/settings", ".env", ".Rhistory", "analysis.Rproj",
     "PsychoMatic.Rcheck/00check.log", "PsychoMatic_1.0.2.tar.gz")

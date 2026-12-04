@@ -1,3 +1,15 @@
+# PsychoMatic 1.0.3
+
+- Report CFA AIC, BIC and sample-size adjusted BIC (SABIC) from lavaan in
+  console, Word and Excel output for ML and MLR, retaining raw precision.
+  Other estimators omit this table and its explanatory note entirely.
+- Evaluate bifactor-specific omega (omega_hs) against the descriptive .30
+  reference instead of .70; retain .70 for general hierarchical omega.
+- Interpret bifactor dimensionality jointly using omega_h, ECV and PUC,
+  with cautious group-specific conclusions and references to Dominguez-Lara
+  and Rodriguez (2017). These heuristics do not prove unidimensionality or
+  justify subscale scores on their own.
+
 # PsychoMatic 1.0.2
 
 - Use explicit numerical tolerances throughout statistical regression tests:

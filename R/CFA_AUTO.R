@@ -15,6 +15,20 @@
 #' Fit indices retain their base, scaled, and robust values, and the effective
 #' variant is identified separately for every index.
 #'
+#' Likelihood-based criteria are returned in `information_criteria`: AIC, BIC
+#' and SABIC (lavaan's `bic2`). Lower values support relative model comparison
+#' only for the same observed variables and observations; no absolute-fit
+#' cutoffs apply. This table is reported only for ML and MLR; other estimators
+#' omit it entirely. Unavailable ML/MLR criteria retain an explicit status.
+#' For bifactor models, specific omega uses the descriptive .30 reference;
+#' omega_h uses .70. Dimensionality interpretation combines omega_h, ECV and
+#' PUC rather than inferring unidimensionality from fit or omega_h alone.
+#' These guidelines do not independently justify subscale scoring.
+#'
+#' @references
+#' Dominguez-Lara, S., & Rodriguez, A. (2017). Indices estadisticos de modelos
+#' bifactor. Interacciones, 3(2), 59-65. \doi{10.24016/2017.v3n2.51}.
+#'
 #' @inheritParams efa_auto
 #' @param fit_variant Preferred fit-index variant: `"scaled"` (default), `"robust"`,
 #'   or `"base"`. Unavailable requested indices fall back to scaled then base.
@@ -775,7 +789,18 @@ cfa_auto <- function(data,
     }
   )
 
+  results$information_criteria <- .pm_cfa_information_criteria(all_fi, language, estimator)
+  if (is_bifactor && admissible && isTRUE(converged)) {
+    results$conclusion <- .pm_bifactor_conclusion(results$reliability, language)
+  }
   results <- .cfa_add_tidy_fields(results, call = match.call())
+  results$tables$information_criteria <- results$information_criteria
+  reliability_rows <- results$reliability_table
+  reliability_rows <- reliability_rows[!reliability_rows$metric %in% c("ecv", "puc", "h_general", "h"), , drop = FALSE]
+  results$tables$reliability_interpretation <- .pm_coefficient_evaluation(
+    reliability_rows, "value", "metric", language)
+  if (is_bifactor) results$tables$conclusion <- data.frame(
+    Text = if (is.list(results$conclusion)) results$conclusion$reason else results$conclusion)
   results$results <- list(
     fit = results$fit,
     fit_indices = results$fit_indices,
