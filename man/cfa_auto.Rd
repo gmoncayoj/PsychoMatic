@@ -83,6 +83,14 @@ and does not prevent the CFA from being fitted; when normality cannot be
 evaluated, automatic selection conservatively uses MLR for continuous data.
 Fit indices retain their base, scaled, and robust values, and the effective
 variant is identified separately for every index.
+Likelihood-based criteria are returned in \code{information_criteria}: AIC, BIC
+and SABIC (lavaan's \code{bic2}). Compare the same variables and observations;
+there are no absolute-fit cutoffs. Reported only for ML and MLR; other
+estimators omit this table entirely.
+Bifactor-specific omega uses a descriptive .30 reference and omega_h uses .70.
+The cautious conclusion combines omega_h, ECV and PUC; neither fit nor omega_h
+alone proves unidimensionality or justifies subscale scoring.
+
 }
 \section{Compatibility}{
 
@@ -101,4 +109,9 @@ model <- "F1 =~ R1 + R2 + R3 + R4"
 cfa_auto(MY_DATA, model = model)
 }
 
+}
+
+\references{
+Dominguez-Lara, S., & Rodriguez, A. (2017). Indices estadisticos de modelos
+bifactor. Interacciones, 3(2), 59-65. \doi{10.24016/2017.v3n2.51}.
 }
