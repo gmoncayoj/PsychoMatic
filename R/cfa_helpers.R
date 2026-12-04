@@ -1336,6 +1336,7 @@
     # Bifactor: indices especializados
     if (rel$type == "bifactor") {
       refs <- c(refs,
+        "Dominguez-Lara, S., & Rodriguez, A. (2017). Indices estadisticos de modelos bifactor. Interacciones, 3(2), 59-65. https://doi.org/10.24016/2017.v3n2.51",
         paste0("Reise, S. P., Scheines, R., Widaman, K. F., & Haviland, M. G. (2013). ",
                "Multidimensionality and structural coefficient bias in structural equation ",
                "modeling: A bifactor perspective. Educational and Psychological Measurement, ",

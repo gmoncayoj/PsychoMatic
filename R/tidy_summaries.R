@@ -369,6 +369,8 @@ summary.efa_auto <- function(object, ...) {
 summary.cfa_auto <- function(object, ...) {
   list(
     fit = object$fit_indices,
+    information_criteria = object$information_criteria,
+    conclusion = object$conclusion,
     loadings = object$loadings_table,
     reliability = object$reliability_table,
     decisions = object$decisions,

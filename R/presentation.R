@@ -119,7 +119,8 @@
 .pm_coefficient_evaluation <- function(table, value, metric, language) {
   if (!nrow(table)) return(table)
   es <- identical(language, "esp")
-  cutoff <- ifelse(table[[metric]] == "ave", .50, .70)
+  cutoff <- ifelse(table[[metric]] == "ave", .50,
+    ifelse(table[[metric]] == "omega_hs", .30, .70))
   usable <- !is.na(table$status) & table$status == "ok" & is.finite(table[[value]])
   adequate <- table[[value]] >= cutoff
   table$status[usable] <- ifelse(adequate[usable],
@@ -248,6 +249,10 @@
       "Mardia se calcula sobre los codigos observados. No prueba la normalidad de las respuestas latentes ordinales ni modifica el estimador seleccionado.",
       "Mardia is computed on observed numeric codes. It does not test normality of ordinal latent responses or change the selected estimator."))
     add(tr("Indices de ajuste", "Fit indices"), pick(x$fit_indices, c("Index", "Value", "Variant", "Evaluation")))
+    add(tr("Criterios de informacion", "Information criteria"), x$information_criteria)
+    if (!is.null(x$information_criteria)) add(tr("Nota sobre criterios de informacion", "Information criteria note"), tr(
+      "AIC, BIC y SABIC comparan modelos sobre las mismas variables y observaciones: valores menores favorecen el modelo. No tienen puntos de corte de ajuste absoluto. SABIC corresponde a bic2 de lavaan; MLR usa la log-verosimilitud sin correccion robusta. No disponible indica que lavaan no proporciona el criterio.",
+      "AIC, BIC and SABIC compare models fitted to the same variables and observations: lower values favor a model. They have no absolute-fit cutoffs. SABIC is lavaan bic2; MLR uses the unscaled log-likelihood. Not available means lavaan does not provide the criterion."))
     add(tr("Cargas factoriales estandarizadas (IC 95%)", "Standardized loadings (95% CI)"), .pm_cfa_context(pick(x$loadings_table,
       c("group", "level", "Factor", "Item", "Loading", "SE", "p_value", "CI_lower", "CI_upper"))))
     if (length(x$r_squared)) {
